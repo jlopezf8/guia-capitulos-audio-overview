@@ -1,482 +1,671 @@
-# Guía definitiva para estructurar capítulos y generar audio overview
+# Guía definitiva: NotebookLM para capítulos, prompts y Audio Overview
 
-Esta guía sirve para convertir cada capítulo de un libro, documento o material técnico en contenido estructurado, ideas tipo Deepstash y un guion de audio overview listo para narración o TTS.
+Esta guía está pensada para usar **NotebookLM** cuando el libro, PDF, documento o capítulo **ya está cargado como fuente** dentro del notebook.
 
----
-
-## 1. Objetivo del flujo
-
-El objetivo no es solo resumir un capítulo, sino transformarlo en una experiencia de aprendizaje clara, útil y reutilizable.
-
-Cada capítulo debería producir:
-
-1. Una estructura clara del contenido.
-2. Un resumen ejecutivo útil.
-3. Un mapa mental del capítulo.
-4. Una lista de ideas principales tipo Deepstash.
-5. Un guion de audio overview de 3 a 6 minutos.
-6. Preguntas de reflexión o aplicación práctica.
+El enfoque correcto no es decirle “te paso el texto del capítulo”, porque NotebookLM ya tiene acceso a las fuentes. El enfoque correcto es pedirle que trabaje **sobre las fuentes cargadas**, indicando capítulo, tema, fuente o rango cuando haga falta.
 
 ---
 
-## 2. Flujo recomendado por capítulo
+## 1. Objetivo
 
-Usar este orden:
+Convertir cada capítulo en una experiencia de estudio dentro de NotebookLM:
 
-1. Leer o extraer el texto completo del capítulo.
-2. Estructurar el contenido.
-3. Detectar la idea central y el problema principal.
-4. Generar un mapa del capítulo.
-5. Crear ideas tipo Deepstash.
-6. Seleccionar las ideas más fuertes.
-7. Generar el guion de audio overview.
-8. Convertir el guion a audio con TTS, si corresponde.
+1. Estructura clara del capítulo.
+2. Resumen ejecutivo.
+3. Mapa mental.
+4. Ideas tipo Deepstash.
+5. Preguntas de reflexión.
+6. Guion o instrucciones para Audio Overview.
+7. Audio generado desde el panel Studio.
+8. Interacción posterior con el chat o con el modo interactivo del audio.
 
 ---
 
-## 3. Entregables por capítulo
+## 2. Cómo organizar NotebookLM antes de usar prompts
 
-Cada capítulo debería guardar, como mínimo, estos bloques:
+NotebookLM funciona mejor cuando las fuentes están bien organizadas.
 
-```markdown
-# [Título del capítulo]
+### Opción recomendada: un notebook por libro
 
-## Idea central
-[Una frase clara y memorable]
+Crear un notebook por cada libro o documento largo.
 
-## Problema principal
-[Qué pregunta, tensión o problema aborda el capítulo]
+Ejemplo:
 
-## Resumen ejecutivo
-- Punto 1
-- Punto 2
-- Punto 3
+```text
+Notebook: The Psychology of Money
+Fuentes:
+- Libro completo en PDF
+- Notas personales
+- Resumen externo, si existe
+```
 
-## Mapa del capítulo
-1. [Tema] → [Qué explica]
-2. [Tema] → [Qué explica]
-3. [Tema] → [Qué explica]
+Sirve cuando querés estudiar el libro completo y navegar capítulo por capítulo.
 
-## Conceptos clave
-- Concepto 1
-- Concepto 2
-- Concepto 3
+### Opción más precisa: un notebook por capítulo
 
-## Ideas tipo Deepstash
-1. [Idea 1]
-2. [Idea 2]
-3. [Idea 3]
+Crear un notebook separado por capítulo.
 
-## Audio overview
-[Guion narrativo]
+Ejemplo:
 
-## Preguntas de reflexión
-- Pregunta 1
-- Pregunta 2
+```text
+Notebook: Psychology of Money - Capítulo 1
+Fuentes:
+- Capítulo 1 en PDF, TXT, Google Doc o copia separada
+- Notas propias del capítulo
+```
+
+Esta opción es mejor para generar **Audio Overview específico por capítulo**, porque evita que NotebookLM mezcle ideas de otros capítulos.
+
+### Opción intermedia: libro completo + prompts por capítulo
+
+Usar un solo notebook con el libro completo y pedirle explícitamente:
+
+```text
+Trabaja únicamente con el capítulo 3 de las fuentes cargadas.
+No uses otros capítulos salvo para contexto mínimo.
+```
+
+Esta opción es práctica, pero menos controlada.
+
+---
+
+## 3. Dónde poner cada prompt en NotebookLM
+
+Hay tres lugares principales donde usar prompts.
+
+### 3.1 Chat del notebook
+
+Usar el chat para:
+
+- Pedir estructura del capítulo.
+- Pedir resumen ejecutivo.
+- Pedir ideas tipo Deepstash.
+- Pedir preguntas de estudio.
+- Pedir explicación aplicada.
+- Pedir que cite de qué fuente sale cada idea.
+
+Dónde va:
+
+```text
+NotebookLM → abrir notebook → panel de chat → escribir prompt
+```
+
+### 3.2 Studio / Audio Overview
+
+Usar Studio para generar audio.
+
+Dónde va:
+
+```text
+NotebookLM → panel Studio → Audio Overview / Resumen de audio → Personalizar / petición personalizada
+```
+
+Ahí se coloca un prompt corto que le dice al audio:
+
+- En qué capítulo enfocarse.
+- Qué nivel de profundidad usar.
+- Qué tono debe tener.
+- Qué debe evitar.
+- Si debe sonar como resumen, debate, crítica o conversación.
+
+### 3.3 Notas del notebook
+
+Usar notas para guardar outputs útiles:
+
+- Estructura validada del capítulo.
+- Lista de ideas principales.
+- Preguntas frecuentes.
+- Glosario.
+- Guion deseado para audio.
+
+Dónde va:
+
+```text
+NotebookLM → crear nota → pegar o guardar la estructura generada
+```
+
+Uso recomendado:
+
+1. Pedís estructura en el chat.
+2. Revisás si está bien.
+3. Guardás esa estructura como nota.
+4. Luego usás esa nota como referencia para pedir el Audio Overview.
+
+---
+
+## 4. Flujo ideal para trabajar cada capítulo
+
+### Paso 1: cargar fuentes
+
+Cargá el libro, documento o capítulo en NotebookLM.
+
+Mejor práctica:
+
+- Si querés audio por capítulo, cargá cada capítulo como fuente separada.
+- Nombrá las fuentes de forma clara.
+
+Ejemplo:
+
+```text
+Fuente 01 - Capítulo 1 - La trampa del comportamiento.pdf
+Fuente 02 - Capítulo 2 - Riesgo y recompensa.pdf
+Fuente 03 - Capítulo 3 - Decisiones bajo incertidumbre.pdf
 ```
 
 ---
 
-## 4. Prompt maestro para estructurar un capítulo
+### Paso 2: pedir mapa del capítulo en el chat
 
-Usar este prompt cuando se tiene el texto completo del capítulo.
-
-```text
-Actúa como editor educativo y sintetizador de libros.
-
-Voy a pasarte el texto de un capítulo. Quiero que lo estructures de forma clara, útil y atractiva para aprendizaje.
-
-Devuélveme el resultado en este formato:
-
-1. Título sugerido del capítulo
-2. Idea central en una frase
-3. Problema principal que aborda el capítulo
-4. Resumen ejecutivo en 6 a 10 bullets
-5. Mapa del capítulo:
-   - Tema 1 → qué explica
-   - Tema 2 → qué explica
-   - Tema 3 → qué explica
-6. Conceptos clave que hay que recordar
-7. Puntos contraintuitivos o interesantes
-8. Aplicación práctica:
-   - Cómo se usa esta idea en la vida real
-   - Qué error ayuda a evitar
-9. Preguntas de reflexión
-10. Puente hacia el siguiente capítulo o tema
-
-Estilo:
-- Claro
-- Directo
-- Sin relleno
-- Con frases útiles para alguien que quiere aprender, recordar y aplicar el contenido
-
-Texto del capítulo:
-[PEGAR AQUÍ EL TEXTO]
-```
-
----
-
-## 5. Prompt para generar ideas tipo Deepstash
-
-Usar este prompt después de estructurar el capítulo, o directamente sobre el texto completo.
+Usar el chat del notebook.
 
 ```text
-Actúa como creador de tarjetas de ideas estilo Deepstash.
+Usando únicamente las fuentes cargadas en este notebook, trabaja sobre el capítulo [NOMBRE O NÚMERO DEL CAPÍTULO].
 
-A partir del siguiente capítulo, genera entre 7 y 12 ideas independientes.
+Quiero una guía de estudio clara y útil.
 
-Cada idea debe tener esta estructura:
+Devuelve:
 
-Título:
-Un título atractivo, curioso y memorable. No uses títulos genéricos.
-
-Subtítulo:
-Una frase corta que despierte interés.
-
-Idea en corto:
-Una frase contundente que resuma el aprendizaje principal.
-
-Qué está diciendo el autor:
-Explica la idea en 2 a 4 frases.
-
-Por qué importa:
-Explica la tensión, error común, consecuencia práctica o punto contraintuitivo.
-
-Puntos clave:
-- Punto 1
-- Punto 2
-- Punto 3
-- Punto 4
-
-Cómo usarlo:
-Una acción concreta, pregunta de diagnóstico o regla práctica.
-
-Pregunta para pensar:
-Una pregunta personal o profesional que invite a aplicar la idea.
+1. Título del capítulo.
+2. Idea central en una frase.
+3. Problema principal que aborda.
+4. Resumen ejecutivo en 6 a 10 bullets.
+5. Mapa del capítulo en orden lógico.
+6. Conceptos clave.
+7. Puntos contraintuitivos o fáciles de pasar por alto.
+8. Aplicación práctica.
+9. Preguntas de reflexión.
+10. Qué conviene escuchar o estudiar después.
 
 Reglas:
-- No hagas un resumen plano.
-- Cada idea debe poder leerse sola.
-- Prioriza utilidad, claridad y curiosidad.
-- Evita lenguaje académico innecesario.
-
-Texto o estructura del capítulo:
-[PEGAR AQUÍ EL CONTENIDO]
+- No uses información fuera de las fuentes cargadas.
+- Si el capítulo no está claramente identificado, decímelo antes de responder.
+- Cuando sea posible, apoyá las ideas con citas o referencias a la fuente.
+- No hagas un resumen genérico: explicá por qué importa.
 ```
 
 ---
 
-## 6. Prompt para audio overview de cada capítulo
+### Paso 3: pedir ideas tipo Deepstash
 
-Usar este prompt para convertir la estructura del capítulo en un guion narrativo.
+Usar el chat del notebook después del mapa.
 
 ```text
-Actúa como guionista de audio educativo.
+Usando el capítulo [NOMBRE O NÚMERO] de las fuentes cargadas, genera entre 7 y 12 ideas tipo Deepstash.
 
-Voy a pasarte la estructura y/o resumen de un capítulo. Quiero que generes un guion de audio overview, pensado para escucharse como una explicación breve, clara y atractiva.
+Cada idea debe tener:
 
-Objetivo:
-Crear un audio de 3 a 6 minutos que le permita al oyente entender de qué trata el capítulo, por qué importa y qué debería llevarse.
+- Título atractivo y no genérico.
+- Subtítulo breve.
+- Idea en corto.
+- Qué está diciendo el autor.
+- Por qué importa.
+- 3 a 5 puntos clave.
+- Cómo usarlo en la práctica.
+- Pregunta para pensar.
 
-Formato del guion:
-
-Título del audio:
-[Nombre atractivo del capítulo]
-
-Duración estimada:
-[3 a 6 minutos]
-
-Guion:
-
-1. Apertura / gancho
-Empieza con una pregunta, tensión o idea fuerte que despierte curiosidad.
-
-2. Contexto rápido
-Explica de qué trata el capítulo y qué problema intenta resolver.
-
-3. Desarrollo principal
-Resume las ideas centrales en orden lógico:
-- Problema
-- Conceptos importantes
-- Mecanismo o explicación
-- Consecuencias prácticas
-
-4. Ideas que vale la pena recordar
-Incluye 3 a 5 aprendizajes clave, explicados en lenguaje simple.
-
-5. Aplicación práctica
-Explica cómo puede aplicarse esta idea en la vida real, trabajo, decisiones, liderazgo, datos, campo o aprendizaje.
-
-6. Cierre
-Termina con una frase memorable y una pregunta de reflexión.
-
-Estilo de narración:
-- Conversacional
-- Claro
-- Sin sonar robótico
-- Como si alguien inteligente te estuviera explicando el capítulo mientras manejás o caminás
-- Evitar frases como “en conclusión” demasiado repetidas
-- Usar transiciones naturales
+Estilo:
+- Claro.
+- Curioso.
+- Aplicable.
+- Sin sonar académico.
+- Cada idea debe poder leerse sola.
 
 Importante:
-No leas el resumen como una lista. Convertí el contenido en una narración fluida.
-
-Estructura del capítulo:
-[PEGAR AQUÍ LA ESTRUCTURA]
+- No digas “el texto dice” de forma vaga.
+- Usá solo las fuentes cargadas.
+- Si una idea requiere inferencia, marcala como interpretación.
 ```
 
 ---
 
-## 7. Prompt combinado: estructura + ideas + audio overview
+### Paso 4: guardar una nota de control
 
-Este es el prompt más práctico para automatizar el proceso completo.
+Después de obtener una buena estructura, crear una nota llamada:
 
 ```text
-Actúa como editor educativo, sintetizador de libros y guionista de audio.
+Guía del capítulo [N]
+```
 
-Voy a pasarte el texto completo de un capítulo.
+Contenido recomendado de la nota:
 
-Quiero que produzcas tres entregables:
+```markdown
+# Guía del capítulo [N]
 
-ENTREGABLE 1: Estructura del capítulo
+## Idea central
+...
 
-Incluye:
-1. Título del capítulo
-2. Idea central en una frase
-3. Problema principal
-4. Resumen ejecutivo en bullets
-5. Mapa mental del capítulo
-6. Conceptos clave
-7. Puntos interesantes o contraintuitivos
-8. Aplicación práctica
-9. Preguntas de reflexión
+## Mapa del capítulo
+...
 
-ENTREGABLE 2: Ideas tipo Deepstash
+## Ideas principales
+...
 
-Genera entre 7 y 12 ideas independientes.
+## Enfoque deseado para Audio Overview
+...
+```
 
-Cada idea debe incluir:
-- Título atractivo
-- Subtítulo
-- Idea en corto
-- Qué está diciendo el autor
-- Por qué importa
-- Puntos clave
-- Cómo usarlo
-- Pregunta para pensar
+Esto ayuda a mantener consistencia si después generás audio, cuestionarios, fichas o debates.
 
-ENTREGABLE 3: Audio overview del capítulo
+---
 
-Genera un guion narrativo de 3 a 6 minutos con esta estructura:
+## 5. Prompts para Audio Overview en NotebookLM
 
-1. Gancho inicial
-2. Contexto del capítulo
-3. Explicación de las ideas principales
-4. Qué debería recordar el oyente
-5. Aplicación práctica
-6. Cierre memorable con pregunta de reflexión
+El Audio Overview se genera desde **Studio**, no desde el chat común.
+
+Ruta:
+
+```text
+NotebookLM → Studio → Audio Overview / Resumen de audio → Personalizar → petición personalizada
+```
+
+NotebookLM permite indicar preferencias para personalizar el audio, por ejemplo foco temático, nivel de conocimiento, idioma, formato y duración.
+
+---
+
+## 6. Prompt base para Audio Overview por capítulo
+
+Pegar este prompt en la petición personalizada del Audio Overview.
+
+```text
+Genera el resumen de audio usando únicamente el capítulo [NOMBRE O NÚMERO DEL CAPÍTULO] de las fuentes cargadas en este notebook.
+
+Quiero que el audio funcione como una explicación clara para alguien que quiere entender, recordar y aplicar el capítulo.
+
+Enfoque del audio:
+- Explicar cuál es el problema central del capítulo.
+- Presentar las ideas principales en orden lógico.
+- Conectar los conceptos entre sí.
+- Destacar 3 a 5 aprendizajes que valga la pena recordar.
+- Incluir ejemplos o aplicaciones prácticas cuando estén respaldados por las fuentes.
+- Cerrar con una pregunta de reflexión fuerte.
 
 Estilo:
-- Claro
-- Conversacional
-- Interesante
-- Sin tecnicismos innecesarios
-- No resumir como lista; narrar como audio
-- Pensado para escucharse, no para leerse
+- Conversacional.
+- Claro.
+- Interesante.
+- Sin sonar como una lista.
+- Sin exagerar ni inventar opiniones fuera de las fuentes.
+- Evitar frases genéricas.
 
-Texto del capítulo:
-[PEGAR AQUÍ EL CAPÍTULO]
+Audiencia:
+Una persona que ya cargó el material y quiere entender el capítulo mientras escucha el audio caminando, manejando o repasando.
 ```
 
 ---
 
-## 8. Prompt para salida en JSON
+## 7. Prompt para Audio Overview corto
 
-Usar este formato si se quiere guardar el resultado en una app, base de datos o bot.
+Usar cuando querés un audio rápido.
 
 ```text
-Actúa como procesador de capítulos para una app educativa.
+Genera un resumen de audio corto usando únicamente el capítulo [NOMBRE O NÚMERO] de las fuentes cargadas.
 
-A partir del texto del capítulo, devuelve únicamente JSON válido, sin markdown adicional.
+Duración deseada: menos de 2 minutos.
 
-Estructura requerida:
+Debe cubrir:
+- De qué trata el capítulo.
+- Cuál es la idea central.
+- Tres aprendizajes clave.
+- Una aplicación práctica.
+- Una pregunta final para pensar.
 
-{
-  "chapter_title": "",
-  "central_idea": "",
-  "main_problem": "",
-  "executive_summary": [
-    "",
-    ""
-  ],
-  "chapter_map": [
-    {
-      "theme": "",
-      "explains": ""
-    }
-  ],
-  "key_concepts": [
-    ""
-  ],
-  "counterintuitive_points": [
-    ""
-  ],
-  "practical_application": {
-    "real_world_use": "",
-    "mistake_it_avoids": ""
-  },
-  "ideas": [
-    {
-      "index": 1,
-      "title": "",
-      "subtitle": "",
-      "one_liner": "",
-      "author_point": "",
-      "why_it_matters": "",
-      "key_points": [
-        ""
-      ],
-      "how_to_use": "",
-      "reflection_question": ""
-    }
-  ],
-  "audio_overview": {
-    "title": "",
-    "estimated_duration": "3-6 minutes",
-    "script": ""
-  },
-  "reflection_questions": [
-    ""
-  ]
-}
+Estilo:
+Claro, directo y conversacional. No lo conviertas en una lista leída; que suene como una explicación natural.
+```
+
+---
+
+## 8. Prompt para Audio Overview profundo
+
+Usar cuando querés una conversación más completa.
+
+```text
+Genera un Audio Overview detallado sobre el capítulo [NOMBRE O NÚMERO] usando solo las fuentes cargadas.
+
+Quiero una conversación profunda entre presentadores que:
+
+1. Abra con una tensión o pregunta interesante del capítulo.
+2. Explique el problema central.
+3. Recorra las ideas principales en orden.
+4. Conecte conceptos que normalmente se estudian separados.
+5. Destaque errores comunes de interpretación.
+6. Explique por qué el capítulo importa en la práctica.
+7. Cierre con una síntesis memorable y una pregunta de reflexión.
+
+Nivel:
+Intermedio. No asumir que el oyente es experto, pero tampoco simplificar demasiado.
+
+Estilo:
+Conversación inteligente, clara y dinámica. Evitar relleno, bromas forzadas o comentarios no respaldados por las fuentes.
+```
+
+---
+
+## 9. Prompt para Audio Overview aplicado a trabajo, campo o datos
+
+Usar si el contenido es técnico, operativo, ingeniería, fractura, petróleo, datos o sistemas.
+
+```text
+Genera el resumen de audio usando únicamente el capítulo [NOMBRE O NÚMERO] de las fuentes cargadas.
+
+Quiero que el enfoque sea aplicado a decisiones reales de trabajo, campo, datos u operación.
+
+Durante el audio, explicá:
+
+- Qué problema técnico o práctico aborda el capítulo.
+- Qué mecanismo o lógica causa el fenómeno explicado.
+- Qué variables, señales, datos o comportamientos conviene observar.
+- Qué errores comunes ayuda a evitar.
+- Qué decisión práctica podría mejorar.
+
+Si corresponde, traducí las ideas a:
+- Campo: cómo se vería en operación.
+- Datos: qué señales mirar.
+- Decisión: qué cambiaría en análisis, diseño, diagnóstico o seguimiento.
+
+Estilo:
+Claro, concreto y orientado a utilidad. No uses jerga innecesaria. No inventes ejemplos que no estén respaldados por las fuentes.
+```
+
+---
+
+## 10. Prompt para que NotebookLM prepare la petición del Audio Overview
+
+Usar este prompt en el chat antes de ir a Studio.
+
+Sirve para que NotebookLM te arme el mejor prompt personalizado para el audio.
+
+```text
+Usando el capítulo [NOMBRE O NÚMERO] de las fuentes cargadas, prepará una petición personalizada para generar un Audio Overview en NotebookLM.
+
+La petición debe indicar:
+- Qué capítulo usar.
+- Qué temas priorizar.
+- Qué nivel de profundidad conviene.
+- Qué tono debe tener.
+- Qué debe evitar.
+- Qué pregunta de cierre debería dejar.
+
+Devolveme solo el texto listo para copiar y pegar en Studio → Audio Overview → Personalizar.
+```
+
+---
+
+## 11. Cómo interactuar con NotebookLM después del audio
+
+Después de generar el audio, no terminar ahí. Usar el chat para profundizar.
+
+### Preguntas útiles después de escuchar
+
+```text
+Del Audio Overview generado para el capítulo [N], extraé las 5 ideas más importantes y conectalas con las fuentes originales.
+```
+
+```text
+¿Qué partes del capítulo quedaron simplificadas en el audio y conviene revisar directamente en la fuente?
+```
+
+```text
+Convertí el capítulo [N] en una guía de estudio de 15 minutos con orden de lectura, preguntas y puntos críticos.
+```
+
+```text
+Haceme un quiz de 10 preguntas sobre el capítulo [N], con respuestas explicadas y referencias a las fuentes.
+```
+
+```text
+Explicame el concepto más difícil del capítulo [N] con una analogía simple y después con una explicación técnica.
+```
+
+---
+
+## 12. Cómo usar el modo interactivo del Audio Overview
+
+NotebookLM permite interactuar con los presentadores de IA en algunos Audio Overviews.
+
+Según la ayuda de Google, el modo interactivo permite unirse a la conversación y pedir más detalles o una explicación alternativa. Actualmente, esta experiencia puede estar limitada y el modo interactivo está disponible solo en inglés.
+
+### Preguntas recomendadas para el modo interactivo
+
+Usar preguntas cortas y específicas.
+
+```text
+Can you explain the main idea of this chapter with a practical example?
+```
+
+```text
+What is the most common mistake people make when interpreting this chapter?
+```
+
+```text
+Can you connect this idea to a real work decision?
+```
+
+```text
+What should I remember from this chapter one week from now?
+```
+
+```text
+Can you explain that again in a simpler way?
+```
+
+Para uso en español, si el modo interactivo no responde bien, conviene volver al chat del notebook y preguntar ahí en español.
+
+---
+
+## 13. Formatos de audio disponibles
+
+En Studio, NotebookLM puede ofrecer distintos formatos de audio según disponibilidad:
+
+- **Información detallada:** conversación más profunda entre dos presentadores.
+- **Resumen:** versión rápida con puntos clave.
+- **Crítica:** evaluación constructiva del material.
+- **Debate:** dos perspectivas enfrentadas o comparadas.
+
+Recomendación:
+
+```text
+Capítulo complejo → Información detallada
+Capítulo corto → Resumen
+Documento de diseño/propuesta → Crítica
+Tema con posturas opuestas → Debate
+```
+
+---
+
+## 14. Checklist para generar buen Audio Overview
+
+Antes de generar el audio, revisar:
+
+- ¿El capítulo está claramente identificado?
+- ¿La fuente está cargada y bien nombrada?
+- ¿El prompt dice “fuentes cargadas” en vez de “te paso el texto”?
+- ¿El prompt limita el audio al capítulo correcto?
+- ¿El tono está definido?
+- ¿El nivel del oyente está definido?
+- ¿El audio debe ser corto, detallado, crítico o debate?
+- ¿Se pidió que no invente fuera de las fuentes?
+- ¿Se pidió aplicación práctica?
+- ¿Se pidió una pregunta final o cierre memorable?
+
+---
+
+## 15. Prompt maestro para trabajar capítulo completo dentro de NotebookLM
+
+Este prompt se usa en el chat del notebook, no en Studio.
+
+```text
+Usando únicamente las fuentes cargadas en este notebook, trabajá sobre el capítulo [NOMBRE O NÚMERO DEL CAPÍTULO].
+
+Quiero preparar este capítulo para estudio y Audio Overview.
+
+Entregá:
+
+1. Identificación del capítulo usado.
+2. Idea central en una frase.
+3. Problema principal.
+4. Resumen ejecutivo.
+5. Mapa lógico del capítulo.
+6. Conceptos clave.
+7. Puntos interesantes o contraintuitivos.
+8. 7 a 12 ideas tipo Deepstash.
+9. Aplicaciones prácticas.
+10. Preguntas de reflexión.
+11. Prompt personalizado listo para copiar en Studio → Audio Overview → Personalizar.
 
 Reglas:
-- JSON válido.
-- No agregues texto fuera del JSON.
-- No uses comillas curvas.
-- No inventes datos que no estén respaldados por el capítulo.
-- Si algo no aparece en el texto, infiérelo solo si es razonable y márcalo de forma prudente.
-
-Texto del capítulo:
-[PEGAR AQUÍ EL TEXTO]
+- No uses información fuera de las fuentes cargadas.
+- No digas “te paso el texto”; ya tenés acceso a las fuentes.
+- Si hay ambigüedad sobre qué capítulo usar, pedime que aclare el capítulo.
+- Cuando sea posible, apoyá las respuestas en citas o referencias de las fuentes.
+- Separá claramente lo que está en la fuente de lo que sea interpretación.
 ```
 
 ---
 
-## 9. Versión aplicada a contenido técnico, campo o datos
+## 16. Plantilla de nota por capítulo
 
-Usar cuando el capítulo sea técnico, de ingeniería, petróleo, fractura, operaciones, datos o sistemas.
+Guardar esto como nota dentro del notebook después de trabajar cada capítulo.
+
+```markdown
+# Capítulo [N] - [Título]
+
+## Fuente usada
+[Nombre exacto de la fuente cargada]
+
+## Idea central
+...
+
+## Problema principal
+...
+
+## Resumen ejecutivo
+- ...
+
+## Mapa lógico
+1. ...
+2. ...
+3. ...
+
+## Conceptos clave
+- ...
+
+## Ideas tipo Deepstash
+1. ...
+2. ...
+3. ...
+
+## Prompt usado para Audio Overview
+...
+
+## Preguntas para repasar
+- ...
+```
+
+---
+
+## 17. Errores comunes
+
+### Error 1: pedir como si NotebookLM no tuviera fuentes
+
+Mal:
 
 ```text
-Actúa como sintetizador técnico y traductor de conocimiento a decisiones prácticas.
-
-Voy a pasarte un capítulo técnico. Quiero que lo conviertas en una estructura clara, ideas aplicables y un audio overview.
-
-Además de resumir, quiero que expliques:
-
-1. Qué problema técnico resuelve el capítulo.
-2. Qué mecanismo causa el fenómeno explicado.
-3. Qué variables, señales o datos conviene observar.
-4. Qué errores comunes ayuda a evitar.
-5. Qué decisión práctica puede mejorar.
-6. Cómo se vería esto en campo, dashboard, análisis o proceso operativo.
-
-Incluye una sección llamada:
-
-Traducción a campo / datos
-- Campo: [cómo aparece en operación]
-- Datos: [qué señales o parámetros mirar]
-- Decisión: [qué decisión informa]
-
-Luego genera:
-1. Resumen estructurado
-2. 7 a 12 ideas tipo Deepstash
-3. Guion de audio overview de 3 a 6 minutos
-
-Estilo:
-- Claro
-- Técnico pero entendible
-- Orientado a decisiones
-- Sin jerga innecesaria
-- Con foco en utilidad real
-
-Texto del capítulo:
-[PEGAR AQUÍ EL TEXTO]
+Te paso el texto del capítulo...
 ```
 
----
-
-## 10. Reglas de calidad
-
-Una buena salida debe cumplir esto:
-
-- No debe ser un resumen plano.
-- Debe explicar por qué el capítulo importa.
-- Debe identificar el problema central.
-- Debe mostrar el mecanismo o lógica interna.
-- Debe separar ideas principales de detalles secundarios.
-- Debe ofrecer aplicación práctica.
-- Debe generar títulos con curiosidad, no genéricos.
-- El audio debe sonar narrado, no listado.
-- El cierre debe dejar una pregunta o idea memorable.
-
----
-
-## 11. Checklist antes de generar audio
-
-Antes de pasar a TTS, revisar:
-
-- ¿El guion se entiende sin ver el texto original?
-- ¿Tiene un gancho inicial claro?
-- ¿Evita sonar como una lista?
-- ¿Dura entre 3 y 6 minutos?
-- ¿Usa frases naturales para escucha?
-- ¿Tiene una aplicación práctica?
-- ¿Cierra con una idea fuerte o pregunta útil?
-
----
-
-## 12. Flujo final recomendado
-
-Para cada capítulo:
+Bien:
 
 ```text
-Capítulo completo
-→ estructura
-→ ideas tipo Deepstash
-→ selección de ideas fuertes
-→ audio overview
-→ TTS
-→ guardar capítulo procesado
-```
-
-Si se implementa en una app o bot, conviene guardar por capítulo:
-
-```text
-chapter_id
-chapter_title
-raw_text
-structured_summary
-ideas[]
-audio_script
-audio_file_url
-created_at
-updated_at
+Usando las fuentes cargadas en este notebook, trabajá sobre el capítulo 2...
 ```
 
 ---
 
-## 13. Siguiente mejora posible
+### Error 2: no limitar el capítulo
 
-La mejora natural es convertir esta guía en un flujo automatizado:
+Mal:
 
-1. Subir libro o capítulo.
-2. Detectar capítulos.
-3. Procesar cada capítulo con JSON.
-4. Guardar ideas y guion.
-5. Generar audio con TTS.
-6. Mostrar al usuario botones:
-   - Siguiente idea
-   - Deep dive
-   - Guardar favorita
-   - Audio overview
+```text
+Haceme un resumen del libro.
+```
+
+Bien:
+
+```text
+Usá únicamente el capítulo 4. No mezcles ideas de otros capítulos salvo contexto mínimo.
+```
+
+---
+
+### Error 3: generar audio sin guía
+
+Mal:
+
+```text
+Generar Audio Overview.
+```
+
+Bien:
+
+```text
+Generá un Audio Overview del capítulo 4, enfocado en el problema central, las 5 ideas clave, aplicación práctica y cierre con pregunta de reflexión.
+```
+
+---
+
+### Error 4: esperar que el audio sea perfecto
+
+Los resúmenes de audio son generados por IA y pueden contener errores o simplificaciones. Después de escucharlo, conviene preguntarle al chat:
+
+```text
+¿Qué partes del Audio Overview podrían estar demasiado simplificadas comparadas con las fuentes?
+```
+
+---
+
+## 18. Flujo final recomendado
+
+```text
+1. Crear notebook por libro o capítulo.
+2. Cargar fuentes con nombres claros.
+3. En chat: generar estructura del capítulo.
+4. Guardar estructura como nota.
+5. En chat: generar ideas tipo Deepstash.
+6. En chat: pedir prompt personalizado para Audio Overview.
+7. En Studio: pegar prompt en Audio Overview → Personalizar.
+8. Generar audio.
+9. Escuchar y tomar notas.
+10. Volver al chat para profundizar, quiz o repaso.
+```
+
+---
+
+## 19. Recomendación práctica
+
+Para máxima calidad de audio por capítulo:
+
+```text
+Un notebook por capítulo + fuente bien nombrada + prompt personalizado en Studio
+```
+
+Para velocidad:
+
+```text
+Un notebook por libro completo + pedir explícitamente el capítulo en cada prompt
+```
+
+Para estudio profundo:
+
+```text
+Estructura → nota → ideas → audio → quiz → repaso
+```
+
+---
+
+## 20. Referencias útiles
+
+- Ayuda oficial de NotebookLM sobre Audio Overview: https://support.google.com/gemininotebook/answer/16212820?hl=es
+- NotebookLM indica que los Audio Overviews se generan desde el panel Studio y pueden personalizarse con una petición.
+- Los audios pueden generarse en múltiples idiomas, según disponibilidad y configuración de cuenta.
+- El modo interactivo permite hacer preguntas por voz a los presentadores, pero puede estar limitado y actualmente está disponible solo en inglés.
